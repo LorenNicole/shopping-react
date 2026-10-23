@@ -1,15 +1,21 @@
+using System.Text.Json.Serialization;
 using CustomProductBuilder.Api.Data;
 using CustomProductBuilder.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("CustomProductBuilder"));
 builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddScoped<IPricingService, PricingService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
