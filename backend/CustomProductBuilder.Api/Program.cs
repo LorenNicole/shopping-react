@@ -7,6 +7,7 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("CustomProductBuilder"));
+builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
@@ -22,5 +23,11 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseCors("Frontend");
 app.MapControllers();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DbSeeder>();
+    await seeder.SeedAsync();
+}
 
 app.Run();
