@@ -1,7 +1,12 @@
+using CustomProductBuilder.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseInMemoryDatabase("CustomProductBuilder"));
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
