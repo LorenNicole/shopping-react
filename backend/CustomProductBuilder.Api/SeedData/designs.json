@@ -1,0 +1,5 @@
+[
+  { "id": 1, "productId": 1, "name": "Mountain Line", "artworkKey": "mountain", "sortOrder": 1 },
+  { "id": 2, "productId": 1, "name": "Sun Circle", "artworkKey": "sun", "sortOrder": 2 },
+  { "id": 3, "productId": 1, "name": "Wave", "artworkKey": "wave", "sortOrder": 3 }
+]

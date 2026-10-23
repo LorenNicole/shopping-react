@@ -1,0 +1,6 @@
+[
+  { "id": 1, "productId": 1, "name": "Small", "abbreviation": "S", "sortOrder": 1 },
+  { "id": 2, "productId": 1, "name": "Medium", "abbreviation": "M", "sortOrder": 2 },
+  { "id": 3, "productId": 1, "name": "Large", "abbreviation": "L", "sortOrder": 3 },
+  { "id": 4, "productId": 1, "name": "Extra Large", "abbreviation": "XL", "sortOrder": 4 }
+]

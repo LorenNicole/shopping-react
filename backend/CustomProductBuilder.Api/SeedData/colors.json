@@ -1,0 +1,6 @@
+[
+  { "id": 1, "productId": 1, "name": "White", "hex": "#F4F1EA", "sortOrder": 1 },
+  { "id": 2, "productId": 1, "name": "Navy", "hex": "#1B3A4B", "sortOrder": 2 },
+  { "id": 3, "productId": 1, "name": "Forest", "hex": "#1F4D3A", "sortOrder": 3 },
+  { "id": 4, "productId": 1, "name": "Sand", "hex": "#E4D5B7", "sortOrder": 4 }
+]
