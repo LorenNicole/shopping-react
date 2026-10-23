@@ -1,4 +1,5 @@
 using CustomProductBuilder.Api.Data;
+using CustomProductBuilder.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("CustomProductBuilder"));
 builder.Services.AddScoped<DbSeeder>();
+builder.Services.AddScoped<IPricingService, PricingService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
