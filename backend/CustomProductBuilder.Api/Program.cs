@@ -16,6 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddScoped<IPricingService, PricingService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
