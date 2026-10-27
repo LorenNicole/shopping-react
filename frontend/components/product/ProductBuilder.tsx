@@ -8,6 +8,8 @@ import { PriceSummary } from "@/components/product/PriceSummary";
 import { ProductPreview } from "@/components/product/ProductPreview";
 import { QuantitySelector } from "@/components/product/QuantitySelector";
 import { SizeSelector } from "@/components/product/SizeSelector";
+import { addToCart } from "@/features/cart/cartSlice";
+import { useAppDispatch } from "@/lib/hooks";
 import { formatUsd, lineTotal, unitPrice } from "@/lib/pricing";
 import type { ProductOptions, ProductSummary } from "@/types/catalog";
 
@@ -28,6 +30,7 @@ export function ProductBuilder({ product, options }: ProductBuilderProps) {
   );
   const [quantity, setQuantity] = useState(1);
   const [addedMessage, setAddedMessage] = useState<string | null>(null);
+  const dispatch = useAppDispatch();
 
   const color = options.colors.find((option) => option.id === selectedColorId) ?? options.colors[0];
   const size = options.sizes.find((option) => option.id === selectedSizeId) ?? options.sizes[0];
@@ -107,6 +110,20 @@ export function ProductBuilder({ product, options }: ProductBuilderProps) {
         />
         <AddToCartButton
           onAdd={() => {
+            if (!color || !size || !design) {
+              return;
+            }
+
+            dispatch(
+              addToCart({
+                productId: product.id,
+                colorId: color.id,
+                sizeId: size.id,
+                designId: design.id,
+                quantity,
+                maxQuantity: options.maxQuantity,
+              }),
+            );
             setAddedMessage("Added to cart");
           }}
         />
