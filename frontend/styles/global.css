@@ -166,7 +166,8 @@ section button {
 }
 
 .quantity-control button:disabled,
-.add-to-cart:disabled {
+.add-to-cart:disabled,
+.place-order:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
@@ -176,7 +177,8 @@ section button {
   font-size: 1.05rem;
 }
 
-.add-to-cart {
+.add-to-cart,
+.place-order {
   background: #1b3a4b;
   color: #fff;
 }
@@ -208,6 +210,10 @@ section button {
 .order-summary p {
   margin: 0.25rem 0;
   font-size: 1.05rem;
+}
+
+.order-summary .place-order {
+  margin-top: 0.75rem;
 }
 
 @media (min-width: 768px) {

@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { CartItem, type PricedCartLine } from "@/components/cart/CartItem";
 import { OrderSummary } from "@/components/cart/OrderSummary";
 import { removeFromCart, selectCartItems, updateCartQuantity } from "@/features/cart/cartSlice";
+import { selectOrderError, selectOrderStatus, submitOrder } from "@/features/order/orderSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { lineTotal, unitPrice } from "@/lib/pricing";
 import type { ProductOptions, ProductSummary } from "@/types/catalog";
@@ -14,7 +16,10 @@ type ShoppingCartProps = {
 
 export function ShoppingCart({ product, options }: ShoppingCartProps) {
   const items = useAppSelector(selectCartItems);
+  const orderStatus = useAppSelector(selectOrderStatus);
+  const orderError = useAppSelector(selectOrderError);
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const lines = items
     .filter((item) => item.productId === product.id)
     .map((item) => priceLine(item, product, options));
@@ -48,7 +53,30 @@ export function ShoppingCart({ product, options }: ShoppingCartProps) {
           ))}
         </ul>
       )}
-      <OrderSummary subtotal={subtotal} shipping={shipping} total={total} />
+      {orderError ? <p role="alert">{orderError}</p> : null}
+      <OrderSummary
+        subtotal={subtotal}
+        shipping={shipping}
+        total={total}
+        submitting={orderStatus === "pending"}
+        onSubmit={() => {
+          void dispatch(
+            submitOrder(
+              items.map(({ productId, colorId, sizeId, designId, quantity }) => ({
+                productId,
+                colorId,
+                sizeId,
+                designId,
+                quantity,
+              })),
+            ),
+          ).then((result) => {
+            if (submitOrder.fulfilled.match(result)) {
+              router.push(`/orders/${result.payload.id}`);
+            }
+          });
+        }}
+      />
     </div>
   );
 }
