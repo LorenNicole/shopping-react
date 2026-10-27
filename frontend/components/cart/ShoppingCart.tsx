@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { Body1, MessageBar, MessageBarBody } from "@fluentui/react-components";
 import { CartItem, type PricedCartLine } from "@/components/cart/CartItem";
 import { OrderSummary } from "@/components/cart/OrderSummary";
 import { removeFromCart, selectCartItems, updateCartQuantity } from "@/features/cart/cartSlice";
@@ -20,6 +22,8 @@ export function ShoppingCart({ product, options }: ShoppingCartProps) {
   const orderError = useAppSelector(selectOrderError);
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const emptyCartRef = useRef<HTMLParagraphElement>(null);
+  const focusAfterRemove = useRef<string | null>(null);
   const lines = items
     .filter((item) => item.productId === product.id)
     .map((item) => priceLine(item, product, options));
@@ -27,13 +31,36 @@ export function ShoppingCart({ product, options }: ShoppingCartProps) {
   const shipping = subtotal > 0 ? options.shippingFlatRate : 0;
   const total = roundMoney(subtotal + shipping);
 
+  useEffect(() => {
+    const targetId = focusAfterRemove.current;
+    if (!targetId) {
+      return;
+    }
+
+    focusAfterRemove.current = null;
+    if (targetId === "empty-cart") {
+      emptyCartRef.current?.focus();
+      return;
+    }
+
+    document.getElementById(targetId)?.focus();
+  }, [lines]);
+
+  function removeLine(index: number) {
+    const nextLine = lines[index + 1] ?? lines[index - 1];
+    focusAfterRemove.current = nextLine ? `remove-${nextLine.key}` : "empty-cart";
+    dispatch(removeFromCart(lines[index].key));
+  }
+
   return (
     <div className="shopping-cart">
       {lines.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <p id="empty-cart" className="empty-cart" tabIndex={-1} ref={emptyCartRef}>
+          Your cart is empty.
+        </p>
       ) : (
         <ul className="cart-lines">
-          {lines.map((line) => (
+          {lines.map((line, index) => (
             <CartItem
               key={line.key}
               line={line}
@@ -48,12 +75,20 @@ export function ShoppingCart({ product, options }: ShoppingCartProps) {
                   }),
                 );
               }}
-              onRemove={() => dispatch(removeFromCart(line.key))}
+              onRemove={() => removeLine(index)}
             />
           ))}
         </ul>
       )}
-      {orderError ? <p role="alert">{orderError}</p> : null}
+      {orderError ? (
+        <div className="notice">
+          <MessageBar intent="error" politeness="assertive">
+            <MessageBarBody>
+              <Body1>{orderError}</Body1>
+            </MessageBarBody>
+          </MessageBar>
+        </div>
+      ) : null}
       <OrderSummary
         subtotal={subtotal}
         shipping={shipping}
