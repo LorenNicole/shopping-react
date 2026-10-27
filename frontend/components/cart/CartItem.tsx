@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@fluentui/react-components";
 import { formatUsd } from "@/lib/pricing";
 
 export type PricedCartLine = {
@@ -48,7 +49,7 @@ export function CartItem({ line, min, max, onQuantityChange, onRemove }: CartIte
           disabled={line.quantity <= min}
           onClick={() => update(line.quantity - 1)}
         >
-          −
+          Decrease
         </button>
         <input
           aria-label={`Quantity for ${configuration}`}
@@ -65,12 +66,12 @@ export function CartItem({ line, min, max, onQuantityChange, onRemove }: CartIte
           disabled={line.quantity >= max}
           onClick={() => update(line.quantity + 1)}
         >
-          +
+          Increase
         </button>
       </div>
-      <button type="button" onClick={onRemove}>
+      <Button type="button" id={`remove-${line.key}`} className="remove-line" onClick={onRemove}>
         Remove {configuration}
-      </button>
+      </Button>
     </li>
   );
 }

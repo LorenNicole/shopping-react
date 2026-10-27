@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Body1, MessageBar, MessageBarBody } from "@fluentui/react-components";
 import { AddToCartButton } from "@/components/product/AddToCartButton";
 import { ColorSelector } from "@/components/product/ColorSelector";
 import { DesignSelector } from "@/components/product/DesignSelector";
@@ -127,7 +128,15 @@ export function ProductBuilder({ product, options }: ProductBuilderProps) {
             setAddedMessage("Added to cart");
           }}
         />
-        {addedMessage ? <p role="status">{addedMessage}</p> : null}
+        {addedMessage ? (
+          <div className="notice">
+            <MessageBar intent="success" politeness="polite">
+              <MessageBarBody>
+                <Body1>{addedMessage}</Body1>
+              </MessageBarBody>
+            </MessageBar>
+          </div>
+        ) : null}
       </form>
     </section>
   );

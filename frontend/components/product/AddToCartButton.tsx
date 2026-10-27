@@ -1,5 +1,7 @@
 "use client";
 
+import { Button, Spinner } from "@fluentui/react-components";
+
 type AddToCartButtonProps = {
   disabled?: boolean;
   pendingLabel?: string;
@@ -12,8 +14,15 @@ export function AddToCartButton({
   onAdd,
 }: AddToCartButtonProps) {
   return (
-    <button type="button" className="add-to-cart" disabled={disabled} onClick={onAdd}>
+    <Button
+      type="button"
+      appearance="primary"
+      className="add-to-cart"
+      disabled={disabled}
+      icon={disabled ? <Spinner size="tiny" /> : undefined}
+      onClick={onAdd}
+    >
       {disabled ? pendingLabel : "Add to cart"}
-    </button>
+    </Button>
   );
 }

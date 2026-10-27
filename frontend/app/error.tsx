@@ -1,5 +1,7 @@
 "use client";
 
+import { Body1, Button, MessageBar, MessageBarBody, Title2 } from "@fluentui/react-components";
+
 type ProductErrorProps = {
   error: unknown;
   retry: () => void;
@@ -13,11 +15,17 @@ export default function ProductError({ error, retry }: ProductErrorProps) {
 
   return (
     <section>
-      <h1>Product</h1>
-      <p role="alert">{message}</p>
-      <button type="button" onClick={() => retry()}>
+      <Title2 as="h1">Product</Title2>
+      <div className="notice">
+        <MessageBar intent="error" politeness="assertive">
+          <MessageBarBody>
+            <Body1>{message}</Body1>
+          </MessageBarBody>
+        </MessageBar>
+      </div>
+      <Button type="button" appearance="primary" onClick={() => retry()}>
         Try again
-      </button>
+      </Button>
     </section>
   );
 }
