@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Body1, MessageBar, MessageBarBody } from "@fluentui/react-components";
 import { CartItem, type PricedCartLine } from "@/components/cart/CartItem";
+import { ErrorNotice } from "@/components/feedback/ErrorNotice";
 import { OrderSummary } from "@/components/cart/OrderSummary";
 import { removeFromCart, selectCartItems, updateCartQuantity } from "@/features/cart/cartSlice";
 import { selectOrderError, selectOrderStatus, submitOrder } from "@/features/order/orderSlice";
@@ -80,15 +80,7 @@ export function ShoppingCart({ product, options }: ShoppingCartProps) {
           ))}
         </ul>
       )}
-      {orderError ? (
-        <div className="notice">
-          <MessageBar intent="error" politeness="assertive">
-            <MessageBarBody>
-              <Body1>{orderError}</Body1>
-            </MessageBarBody>
-          </MessageBar>
-        </div>
-      ) : null}
+      {orderError ? <ErrorNotice message={orderError} /> : null}
       <OrderSummary
         subtotal={subtotal}
         shipping={shipping}

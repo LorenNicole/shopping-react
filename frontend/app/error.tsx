@@ -1,6 +1,7 @@
 "use client";
 
-import { Body1, Button, MessageBar, MessageBarBody, Title2 } from "@fluentui/react-components";
+import { Button, Title2 } from "@fluentui/react-components";
+import { ErrorNotice } from "@/components/feedback/ErrorNotice";
 
 type ProductErrorProps = {
   error: unknown;
@@ -15,14 +16,8 @@ export default function ProductError({ error, retry }: ProductErrorProps) {
 
   return (
     <section>
-      <Title2 as="h1">Product</Title2>
-      <div className="notice">
-        <MessageBar intent="error" politeness="assertive">
-          <MessageBarBody>
-            <Body1>{message}</Body1>
-          </MessageBarBody>
-        </MessageBar>
-      </div>
+      <Title2 as="h1">This page could not be loaded</Title2>
+      <ErrorNotice message={message} />
       <Button type="button" appearance="primary" onClick={() => retry()}>
         Try again
       </Button>
