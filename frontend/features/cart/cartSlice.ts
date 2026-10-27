@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { submitOrder } from "@/features/order/orderSlice";
 import { cartKey } from "@/lib/cartKey";
 import type { RootState } from "@/lib/store";
 
@@ -70,8 +71,13 @@ const cartSlice = createSlice({
       state.items = state.items.filter((item) => item.key !== action.payload);
     },
     clearCart(state) {
-      state.items = [];
+      emptyCart(state);
     },
+  },
+  extraReducers(builder) {
+    builder.addCase(submitOrder.fulfilled, (state) => {
+      emptyCart(state);
+    });
   },
 });
 
@@ -83,6 +89,10 @@ export const selectCartCount = (state: RootState) =>
   state.cart.items.reduce((count, item) => count + item.quantity, 0);
 
 export default cartSlice.reducer;
+
+function emptyCart(state: CartState) {
+  state.items = [];
+}
 
 function clamp(quantity: number, min: number, max: number): number {
   const upper = Math.max(min, max);
