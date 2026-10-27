@@ -24,7 +24,7 @@ export function DesignSelector({
           const selected = design.id === selectedId;
           const amount = adjustmentAmount(adjustments, "Design", design.id);
           return (
-            <label key={design.id}>
+            <label key={design.id} className={selected ? "is-selected" : undefined}>
               <input
                 type="radio"
                 name="artwork"

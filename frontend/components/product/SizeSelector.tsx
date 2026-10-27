@@ -16,7 +16,7 @@ export function SizeSelector({ sizes, selectedId, onSelect }: SizeSelectorProps)
         {sizes.map((size) => {
           const selected = size.id === selectedId;
           return (
-            <label key={size.id}>
+            <label key={size.id} className={selected ? "is-selected" : undefined}>
               <input
                 type="radio"
                 name="size"

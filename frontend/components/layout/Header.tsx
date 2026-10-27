@@ -13,8 +13,12 @@ export function Header() {
         Custom Product Builder
       </Link>
       <nav aria-label="Main">
-        <Link href="/">Product</Link>
-        <Link href="/cart">Cart ({itemCount})</Link>
+        <Link href="/" className="site-nav-link">
+          Product
+        </Link>
+        <Link href="/cart" className="site-nav-link">
+          Cart ({itemCount})
+        </Link>
       </nav>
     </header>
   );

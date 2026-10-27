@@ -26,7 +26,7 @@ export function QuantitySelector({ quantity, min, max, onChange }: QuantitySelec
           disabled={quantity <= min}
           onClick={() => update(quantity - 1)}
         >
-          −
+          Decrease
         </button>
         <input
           id="quantity"
@@ -44,7 +44,7 @@ export function QuantitySelector({ quantity, min, max, onChange }: QuantitySelec
           disabled={quantity >= max}
           onClick={() => update(quantity + 1)}
         >
-          +
+          Increase
         </button>
       </div>
     </fieldset>
